@@ -1,0 +1,18 @@
+# Audio, books and cover art stay on this PC only
+Test Files/
+*.mp3
+*.m4b
+*.m4a
+*.mp4
+*.opus
+*.ogg
+*.wav
+*.flac
+*.aac
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.ffmpeg-log.txt
+*.diagnosis.txt
+__pycache__/
