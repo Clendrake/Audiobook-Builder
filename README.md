@@ -5,9 +5,34 @@ A Windows desktop program (Python + Tkinter, driving ffmpeg) with two jobs:
 1. **Build from Chapters:** merge a folder of chapter files (`.mp3`, `.opus`, `.ogg`) into one chaptered `.m4b`.
 2. **Recompress Existing Book:** re-encode an `.m4b` at a lower bitrate to save space, keeping chapters, tags and cover.
 
-Run it with `python "audiobook_builder 3.1.py"`. Needs ffmpeg/ffprobe on PATH; `pip install tkinterdnd2 pillow` adds drag-and-drop and the cover preview.
+Run it with `python "audiobook_builder 3.2.py"`. Needs ffmpeg/ffprobe on PATH, and mp4chaps (mp4v2) for long books; `pip install tkinterdnd2 pillow` adds drag-and-drop and the cover preview.
 
 Audio files and cover images are never stored here (see `.gitignore`).
+
+## Version 3.2 (December 2026)
+
+**Main change: long books keep their chapters in iTunes and on iPhone as one file.** Before, any book over about
+13 h 31 m at 44.1 kHz lost all its chapters in Apple's apps (bug 10), so the app split it into parts.
+Testing with silent 14 h books on David's PC and iPhone found the real cause: ffmpeg stores the chapter list in the
+same fine time units as the audio, and on a long book that number gets too big for Apple's apps. 3.2 rewrites the
+chapter list with mp4chaps in milliseconds after the build, and corrects one length value that mp4chaps gets wrong
+(without that, iTunes showed a 14 h book as 617 h). The fix works on a copy and only replaces the book if chapters,
+titles, length and cover all check out.
+
+- Long books now stay one file by default. A "Split long books into parts" checkbox brings back splitting.
+- If mp4chaps isn't installed, the app splits long books as before and says why.
+
+| Test (iTunes 12.13 on PC; iPhone Books app) | Chapters |
+| --- | --- |
+| 14 h, 44.1 kHz, as 3.1 built it | Missing (1 chapter on iPhone) |
+| Same, with only the audio header patched | Missing |
+| 14 h at 22.05 kHz | Shown |
+| 12 h control | Shown |
+| 14 h split into two 7 h parts (same album) | Shown; iPhone joins them into one book |
+| 14 h, 44.1 kHz with the 3.2 fix | Shown, correct length, seeking works |
+| Pokemon Arc 2 (19 mp3s, 14 h 50 m, cover) built by 3.2 as one file | Shown in iTunes, correct length and chapter at 13 h 53 m; 9 min build |
+
+Not yet tested: Arc 2 on the iPhone, and recompressing a long book with the fix.
 
 ## Version 3.1 (December 2026)
 
@@ -38,12 +63,12 @@ Test results with 3.1:
 | Recompress that 20 h file to 24k mono | Split into 2 parts (10 h 20 m + 9 h 52 m), all chapters and cover |
 | Same Sword of Destiny recompress with 2.2 | Fails after 2 s with "Only got 0:00:00 of audio" (the old bug) |
 
-Still open (see the handoff notes): why Apple apps show no chapters past 2^31 samples (bug 10), and the one
-downloaded book that only decoded 8 minutes (bug 7; the file is gone).
+Still open (see the handoff notes): the one downloaded book that only decoded 8 minutes (bug 7; the file is gone).
+Bug 10 (Apple chapters on long books) is fixed in 3.2.
 
 ## Files
 
-- `audiobook_builder 3.1.py`: current version.
-- `audiobook_builder 2.2.py`, `audiobook_builder 2.1.py`: earlier versions, kept for reference.
+- `audiobook_builder 3.2.py`: current version.
+- `audiobook_builder 3.1.py`, `audiobook_builder 2.2.py`, `audiobook_builder 2.1.py`: earlier versions, kept for reference.
 - `m4b_diagnose.py`, `make_chapter_limit_tests.py`: helper scripts from version 2.2.
 - `Audiobook-Project-Handoff-2.2.md`, `Audiobook Builder — Developer Handoff.md`: background notes and bug history.
