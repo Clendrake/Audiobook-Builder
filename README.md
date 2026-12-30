@@ -5,9 +5,23 @@ A Windows desktop program (Python + Tkinter, driving ffmpeg) with two jobs:
 1. **Build from Chapters:** merge a folder of chapter files (`.mp3`, `.opus`, `.ogg`) into one chaptered `.m4b`.
 2. **Recompress Existing Book:** re-encode an `.m4b` at a lower bitrate to save space, keeping chapters, tags and cover.
 
-Run it with `python "audiobook_builder 3.2.py"`. Needs ffmpeg/ffprobe on PATH, and mp4chaps (mp4v2) for long books; `pip install tkinterdnd2 pillow` adds drag-and-drop and the cover preview.
+Run it with `python "audiobook_builder 3.3.py"`. Needs ffmpeg/ffprobe on PATH (plus ffplay, which comes with ffmpeg, for the Play buttons), and mp4chaps (mp4v2) for long books; `pip install tkinterdnd2 pillow numpy` adds drag-and-drop, the cover preview and intro/outro auto-detect.
 
 Audio files and cover images are never stored here (see `.gitignore`).
+
+## Version 3.3 (December 2026)
+
+**Main change: help with trimming intros and outros.** Building, recompressing and the long-book chapter fix work as in 3.2.
+
+- **Auto-detect intros/outros** compares the start and end of the files, finds the parts they share, and suggests trims. It asks before filling them in. Needs at least 2 files and numpy.
+- **Play start / Play end** plays up to 8 seconds from where the selected chapter will begin or before it will end.
+- A line under the trim boxes shows where the chapter will start and end, and its length. Enter in a trim box applies it.
+
+Check suggested cuts with the Play buttons before building: if speech runs straight into or out of a jingle, a cut can
+take up to about 2 seconds of it.
+
+Not yet tested: auto-detect on real files on Windows. See `Audiobook Builder 3.3 notes.md` for the tests on made-up
+episodes and the limits.
 
 ## Version 3.2 (December 2026)
 
@@ -68,7 +82,8 @@ Bug 10 (Apple chapters on long books) is fixed in 3.2.
 
 ## Files
 
-- `audiobook_builder 3.2.py`: current version.
-- `audiobook_builder 3.1.py`, `audiobook_builder 2.2.py`, `audiobook_builder 2.1.py`: earlier versions, kept for reference.
+- `audiobook_builder 3.3.py`: current version.
+- `Audiobook Builder 3.3 notes.md`: what 3.3 added, how it was tested, and its limits.
+- `audiobook_builder 3.2.py`, `audiobook_builder 3.1.py`, `audiobook_builder 2.2.py`, `audiobook_builder 2.1.py`: earlier versions, kept for reference.
 - `m4b_diagnose.py`, `make_chapter_limit_tests.py`: helper scripts from version 2.2.
 - `Audiobook-Project-Handoff-2.2.md`, `Audiobook Builder — Developer Handoff.md`: background notes and bug history.
