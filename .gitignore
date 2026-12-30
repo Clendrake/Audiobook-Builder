@@ -16,3 +16,4 @@ Test Files/
 *.ffmpeg-log.txt
 *.diagnosis.txt
 __pycache__/
+*.lnk

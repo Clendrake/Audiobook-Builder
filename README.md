@@ -5,9 +5,20 @@ A Windows desktop program (Python + Tkinter, driving ffmpeg) with two jobs:
 1. **Build from Chapters:** merge a folder of chapter files (`.mp3`, `.opus`, `.ogg`) into one chaptered `.m4b`.
 2. **Recompress Existing Book:** re-encode an `.m4b` at a lower bitrate to save space, keeping chapters, tags and cover.
 
-Run it with `python "audiobook_builder 3.3.py"`. Needs ffmpeg/ffprobe on PATH (plus ffplay, which comes with ffmpeg, for the Play buttons), and mp4chaps (mp4v2) for long books; `pip install tkinterdnd2 pillow numpy` adds drag-and-drop, the cover preview and intro/outro auto-detect.
+Current version: **3.3** (also shown in the window title). Open it from the Start menu pin, or run `python audiobook_builder.py`. Needs ffmpeg/ffprobe on PATH (plus ffplay, which comes with ffmpeg, for the Play buttons), and mp4chaps (mp4v2) for long books; `pip install tkinterdnd2 pillow numpy` adds drag-and-drop, the cover preview and intro/outro auto-detect.
 
 Audio files and cover images are never stored here (see `.gitignore`).
+
+## Updating without breaking the shortcut
+
+David's Start menu pin opens `audiobook_builder.py` in this folder, so that file is never renamed or moved. For each new version:
+
+1. Check that `Old versions` has a numbered copy of the current program. If not, copy it there first.
+2. Make the changes in `audiobook_builder.py` and raise `APP_VERSION`, which sets the number in the window title.
+3. When it's finished, copy it to `Old versions/audiobook_builder X.Y.py`.
+4. Update this README, then check that the program still opens from the shortcut.
+
+To go back to an older version, copy its contents over `audiobook_builder.py`, keeping that file name.
 
 ## Version 3.3 (December 2026)
 
@@ -82,8 +93,9 @@ Bug 10 (Apple chapters on long books) is fixed in 3.2.
 
 ## Files
 
-- `audiobook_builder 3.3.py`: current version.
+- `audiobook_builder.py`: the current version. The Start menu pin opens this file, so its name and place stay the same.
+- `Old versions/`: a numbered copy of every version (2.1, 2.2, 3.1, 3.2, 3.3).
+- `Audiobook Builder.ico`: a copy of the app's icon.
 - `Audiobook Builder 3.3 notes.md`: what 3.3 added, how it was tested, and its limits.
-- `audiobook_builder 3.2.py`, `audiobook_builder 3.1.py`, `audiobook_builder 2.2.py`, `audiobook_builder 2.1.py`: earlier versions, kept for reference.
 - `m4b_diagnose.py`, `make_chapter_limit_tests.py`: helper scripts from version 2.2.
 - `Audiobook-Project-Handoff-2.2.md`, `Audiobook Builder — Developer Handoff.md`: background notes and bug history.
