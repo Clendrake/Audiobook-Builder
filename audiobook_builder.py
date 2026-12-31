@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3.10
 """
 Audiobook Builder
 ------------------
@@ -11,6 +11,9 @@ Requires ffmpeg and ffprobe on your system PATH, plus these Python packages:
 image preview thumbnail; numpy enables "Auto-detect intros/outros". Each is
 optional: without it, only that one feature is switched off. The preview
 play buttons use ffplay, which comes with ffmpeg.)
+
+The first line tells Windows which Python opens this file from the Start menu
+pin or AI Narrator. It must name one that has the packages above installed.
 
 Run with:  python audiobook_builder.py
 """
@@ -41,7 +44,7 @@ try:
 except ImportError:
     HAVE_PIL = False
 
-APP_VERSION = "3.4"
+APP_VERSION = "3.5"
 
 # Characters Windows will not allow in file/folder names
 INVALID_CHARS = '\\/:*?"<>|'

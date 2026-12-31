@@ -5,7 +5,7 @@ A Windows desktop program (Python + Tkinter, driving ffmpeg) with two jobs:
 1. **Build from Chapters:** merge a folder of chapter files (`.mp3`, `.opus`, `.ogg`) into one chaptered `.m4b`.
 2. **Recompress Existing Book:** re-encode an `.m4b` at a lower bitrate to save space, keeping chapters, tags and cover.
 
-Current version: **3.4** (also shown in the window title). Open it from the Start menu pin, or run `python audiobook_builder.py`. Needs ffmpeg/ffprobe on PATH (plus ffplay, which comes with ffmpeg, for the Play buttons), and mp4chaps (mp4v2) for long books; `pip install tkinterdnd2 pillow numpy` adds drag-and-drop, the cover preview and intro/outro auto-detect.
+Current version: **3.5** (also shown in the window title). Open it from the Start menu pin, or run `python audiobook_builder.py`. Needs ffmpeg/ffprobe on PATH (plus ffplay, which comes with ffmpeg, for the Play buttons), and mp4chaps (mp4v2) for long books; `pip install tkinterdnd2 pillow numpy` adds drag-and-drop, the cover preview and intro/outro auto-detect.
 
 Audio files and cover images are never stored here (see `.gitignore`).
 
@@ -19,6 +19,14 @@ David's Start menu pin opens `audiobook_builder.py` in this folder, so that file
 4. Update this README, then check that the program still opens from the shortcut.
 
 To go back to an older version, copy its contents over `audiobook_builder.py`, keeping that file name.
+
+## Version 3.5 (December 2026)
+
+**Main change: drag and drop works again from the Start menu pin and from AI Narrator.** Nothing had been removed.
+David's PC has two Pythons, and Windows was opening the program in 3.11, which lacks `tkinterdnd2` and `numpy`, so
+drag and drop and intro/outro auto-detect were switched off. The first line of `audiobook_builder.py` now asks for
+Python 3.10, which has all the packages. If 3.10 is ever uninstalled, change that line to the Python that replaces it
+and install the packages there.
 
 ## Version 3.4 (December 2026)
 
@@ -105,7 +113,7 @@ Bug 10 (Apple chapters on long books) is fixed in 3.2.
 ## Files
 
 - `audiobook_builder.py`: the current version. The Start menu pin opens this file, so its name and place stay the same.
-- `Old versions/`: a numbered copy of every version (2.1, 2.2, 3.1, 3.2, 3.3).
+- `Old versions/`: a numbered copy of every version (2.1, 2.2, 3.1, 3.2, 3.3, 3.4, 3.5).
 - `Audiobook Builder.ico`: a copy of the app's icon.
 - `Audiobook Builder 3.3 notes.md`: what 3.3 added, how it was tested, and its limits.
 - `m4b_diagnose.py`, `make_chapter_limit_tests.py`: helper scripts from version 2.2.
