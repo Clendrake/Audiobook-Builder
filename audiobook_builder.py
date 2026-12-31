@@ -18,6 +18,7 @@ Run with:  python audiobook_builder.py
 import collections
 import json
 import os
+import sys
 import queue
 import re
 import shutil
@@ -40,7 +41,7 @@ try:
 except ImportError:
     HAVE_PIL = False
 
-APP_VERSION = "3.3"
+APP_VERSION = "3.4"
 
 # Characters Windows will not allow in file/folder names
 INVALID_CHARS = '\\/:*?"<>|'
@@ -1875,6 +1876,11 @@ class AudiobookBuilder(_BaseTk):
         p = filedialog.askopenfilename(filetypes=[("Project files", "*.json")])
         if not p:
             return
+        self._load_project_file(p)
+
+    def _load_project_file(self, p):
+        """Fill in the Build tab from a project file. Also used when another program
+        (AI Narrator's "Send to Audiobook Builder") starts this one with a project file."""
         with open(p, "r", encoding="utf-8") as f:
             data = json.load(f)
         self.chapters = [Chapter.from_dict(d) for d in data.get("chapters", [])]
@@ -2616,6 +2622,26 @@ class AudiobookBuilder(_BaseTk):
         finish_long_file(output_path, out_info, self._recompress_effective_rate(), self._log_recompress)
 
 
+def open_from_command_line(app, args):
+    """Since 3.4: a project file (.json), a folder or audio files given when the program
+    starts are opened in the Build tab. With nothing given it opens empty, as before."""
+    if not args:
+        return
+    try:
+        if len(args) == 1 and args[0].lower().endswith(".json"):
+            app._load_project_file(args[0])
+            missing = [c.path for c in app.chapters if not os.path.isfile(c.path)]
+            if missing:
+                messagebox.showwarning(
+                    "Some chapters are missing",
+                    "These chapter files weren't found:\n\n" + "\n".join(missing[:10]))
+        else:
+            app._add_paths(list(args))
+    except Exception as e:  # never stop the program from opening
+        messagebox.showerror("Couldn't open", f"Couldn't open {args[0]}:\n\n{e}")
+
+
 if __name__ == "__main__":
     app = AudiobookBuilder()
+    app.after(200, open_from_command_line, app, sys.argv[1:])
     app.mainloop()
