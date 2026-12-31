@@ -5,7 +5,7 @@ A Windows desktop program (Python + Tkinter, driving ffmpeg) with two jobs:
 1. **Build from Chapters:** merge a folder of chapter files (`.mp3`, `.opus`, `.ogg`) into one chaptered `.m4b`.
 2. **Recompress Existing Book:** re-encode an `.m4b` at a lower bitrate to save space, keeping chapters, tags and cover.
 
-Current version: **3.3** (also shown in the window title). Open it from the Start menu pin, or run `python audiobook_builder.py`. Needs ffmpeg/ffprobe on PATH (plus ffplay, which comes with ffmpeg, for the Play buttons), and mp4chaps (mp4v2) for long books; `pip install tkinterdnd2 pillow numpy` adds drag-and-drop, the cover preview and intro/outro auto-detect.
+Current version: **3.4** (also shown in the window title). Open it from the Start menu pin, or run `python audiobook_builder.py`. Needs ffmpeg/ffprobe on PATH (plus ffplay, which comes with ffmpeg, for the Play buttons), and mp4chaps (mp4v2) for long books; `pip install tkinterdnd2 pillow numpy` adds drag-and-drop, the cover preview and intro/outro auto-detect.
 
 Audio files and cover images are never stored here (see `.gitignore`).
 
@@ -19,6 +19,17 @@ David's Start menu pin opens `audiobook_builder.py` in this folder, so that file
 4. Update this README, then check that the program still opens from the shortcut.
 
 To go back to an older version, copy its contents over `audiobook_builder.py`, keeping that file name.
+
+## Version 3.4 (December 2026)
+
+**Main change: AI Narrator can send a book here.** In AI Narrator, Book > Send to Audiobook Builder opens this
+program with the book's chapter MP3s, chapter names, book title and a save spot (the book's Finished folder)
+already filled in. Add a cover or author if you like and press Build. Everything else works as in 3.3.
+
+- When the program is started with a project file (`.json`), a folder or audio files, it opens them in the
+  Build from Chapters tab. Started from the Start menu pin, it opens empty as before.
+- Tested on David's PC: the four finished Aerti chapters opened in order with their names, and the window title
+  showed 3.4.
 
 ## Version 3.3 (December 2026)
 
